@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules Inpulse 500 · Mixxx — Nirmaan J Sarkar</title>
+<meta name="description" content="A four-deck switching layout for the Hercules Inpulse 500 in Mixxx — what the stock mapping does, what this one does differently, and why it stays a personal fork.">
+<link rel="canonical" href="https://pikujs.com/work/herimp-500map.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hercules Inpulse 500 · Mixxx">
+<meta property="og:description" content="Four decks on a two-deck controller: a switching layout, and why it never went upstream.">
+<meta property="og:url" content="https://pikujs.com/work/herimp-500map.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Side project · 2024 — · Fork</div>
+    <h1>Hercules Inpulse 500 · Mixxx</h1>
+    <p class="lede">The Inpulse 500 has two physical decks. This mapping makes it behave like four. It is a personal fork, it will stay a personal fork, and this is why.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Repository</td><td><a href="https://github.com/pikujs/herimp-500map" target="_blank" rel="noopener">github.com/pikujs/herimp-500map</a></td></tr>
+      <tr><td>Since</td><td>October 2024</td></tr>
+      <tr><td>Built on</td><td>The Mixxx community mapping for the Inpulse 500</td></tr>
+      <tr><td>Shape</td><td>JavaScript controller script + MIDI definition XML, plus a second <code>simple-mappings/</code> variant</td></tr>
+    </table>
+
+    <h2>The problem with a two-deck controller</h2>
+    <p>Four-deck mixing on two-deck hardware means committing to a lie: at any moment, two of your four decks have no faders. Stock mappings solve this by asking you to switch, and then losing the thing you were about to do with the deck you left behind.</p>
+    <p>I tried several different mappings before settling on one. The interesting result is a <strong>four-deck switching layout</strong>: the physical deck controls which deck you are currently addressing, and the switch is placed so that a crossfade in progress doesn't become a crossfade into the wrong track. Everything feels like the controller has the decks it doesn't have.</p>
+
+    <h2>What's in it</h2>
+    <ul>
+      <li><code>Hercules-DJControl-Inpulse-500-script.js</code> — the controller script, roughly 61 KB against the 46 KB version in <code>simple-mappings/</code>.</li>
+      <li><code>Hercules_DJControl_Inpulse_500.midi.xml</code> — the MIDI definition, ~108 KB.</li>
+      <li><code>simple-mappings/</code> — the near-stock pair, kept as a reference you can fall back to.</li>
+      <li><code>Changelog.txt</code> and <code>todo.txt</code> — because a mapping is a live thing, not a one-off export.</li>
+      <li>The manufacturer's <code>DJControlInpulse500_MIDI_Commands.pdf</code>, checked in, because it is the only real documentation.</li>
+    </ul>
+
+    <h2>Why it stays a personal fork</h2>
+    <p>The upstream mapping has to serve everyone with this controller. Mine has to serve one person with a specific pair of hands on a specific night. Those are different products, and the difference is exactly the part that would never survive a review — the deck-switching layout is opinionated about when you are allowed to change what the left deck means.</p>
+    <p>So it isn't upstreamed and it isn't trying to be. It's a fork I keep in shape, because when it breaks mid-set I'm the only person I can escalate to.</p>
+
+    <!-- TODO(piku): what specifically does the alternative EQ layout change vs stock? one paragraph. -->
+    <!-- TODO(piku): how often do you play, and is there a set or recording worth pointing at? -->
+
+    <h2>Read the code</h2>
+    <p><a href="https://github.com/pikujs/herimp-500map" target="_blank" rel="noopener">github.com/pikujs/herimp-500map ↗</a></p>
+
+    <p class="note"><a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

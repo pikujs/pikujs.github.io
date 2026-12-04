@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop disease from a UAV — B.Tech thesis — Nirmaan J Sarkar</title>
+<meta name="description" content="A drone that spots crop disease from the air and sprays only the affected plant, deciding on its own processor in flight. B.Tech thesis, IIT Kharagpur.">
+<link rel="canonical" href="https://pikujs.com/work/crop-disease-uav.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crop disease from a UAV">
+<meta property="og:description" content="Find the disease, then spray only that spot. Aerial classification running on the drone itself.">
+<meta property="og:url" content="https://pikujs.com/work/crop-disease-uav.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Thesis · 2020 · Published</div>
+    <h1>Crop disease from a UAV</h1>
+    <p class="lede">Most agricultural drones are a camera with a flight plan: take the pictures, land, upload, wait for a desktop to say something. This one was supposed to decide in the air and spray only the plant that needed it.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>When</td><td>2019 – 2020</td></tr>
+      <tr><td>Where</td><td>IIT Kharagpur, Agricultural &amp; Food Engineering</td></tr>
+      <tr><td>Output</td><td>B.Tech thesis, presented to the department and published</td></tr>
+      <tr><td>Payload</td><td>RGB camera, onboard processing, spray nozzle and onboard tank</td></tr>
+    </table>
+
+    <h2>The premise</h2>
+    <p>Crop disease gets treated at the wrong resolution. A field is sprayed as a field, which means most of the chemical lands on plants that were never sick. If you can see the disease from the air, you can treat a point instead of a field — and that changes both the cost and the runoff.</p>
+    <p>The obvious objection is latency. A pipeline that goes drone → upload → desktop → verdict → drone again is not a treatment, it's a series of photographs. So the classification had to run on the aircraft's own processor, in flight, from an RGB camera. No multispectral rig, no cloud link, nothing that stops working when you leave the edge of the wifi.</p>
+
+    <h2>How it worked</h2>
+    <ul>
+      <li><strong>Programmed missions for traversal</strong> — a flight plan that covered the field systematically rather than ad hoc.</li>
+      <li><strong>RGB detection and classification on the onboard processor</strong> — identify disease from ordinary imagery, on the drone, without a datacentre in the loop.</li>
+      <li><strong>Spray nozzle and onboard tank</strong> — so the system's output was a treatment applied at the point of interest, immediately, instead of a map handed to somebody else a day later.</li>
+    </ul>
+    <p>That last item is the whole thesis. Detecting disease is a modelling problem with a large literature. Closing the loop — see it, fly there, spray it — is a systems problem, and it's the one where the constraints are hardware.</p>
+
+    <!-- TODO(piku): the accuracy number, the dataset it was measured on, and the crop/diseases in scope. -->
+    <!-- TODO(piku): the hardware — which flight controller and board, and what the model cost to run onboard. -->
+    <!-- TODO(piku): did it ever fly a real field, or only a test plot? Be honest; the answer is more interesting than the claim. -->
+    <!-- TODO(piku): the publication — journal or conference, title, year, and a link or DOI. -->
+
+    <h2>What I took from it</h2>
+    <p><strong>Edge inference is a budget, not a checkbox.</strong> Once compute is on the aircraft, accuracy competes directly against flight time and payload. That trade-off never disappears; it just moves somewhere less obvious in production systems.</p>
+    <p><strong>An end-to-end loop exposes everything.</strong> A classifier can be 95% and the system still useless if the sense-then-act delay is longer than the drone takes to pass the plant.</p>
+
+    <p class="note"><a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An algo trading system for Futuryze — Nirmaan J Sarkar</title>
+<meta name="description" content="In the six months between a degree cut short by Covid and a delayed job start, I helped an investment firm turn its trading strategies into code.">
+<link rel="canonical" href="https://pikujs.com/work/algo-trading.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An algo trading system for Futuryze">
+<meta property="og:description" content="Codifying a firm's discretionary strategies, backtesting over ten years of one-minute data, and a GUI nobody asked for.">
+<meta property="og:url" content="https://pikujs.com/work/algo-trading.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Client project · 2020 · Archive</div>
+    <h1>An algo trading system for Futuryze</h1>
+    <p class="lede">Between a degree that ended early and a job that started late, I spent six months with an investment firm turning the strategies their founder already trusted into code — and then trying to teach a model to find new ones.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>When</td><td>March – September 2020</td></tr>
+      <tr><td>With</td><td><strong>Futuryze</strong>, working directly with Ashwath, the founder</td></tr>
+      <tr><td>Data</td><td>Ten years of one-minute OHLC, across multiple indicators</td></tr>
+      <tr><td>Output</td><td>A strategy library, a backtesting engine with a GUI, three time-series backends, and a deep-learning price model</td></tr>
+      <tr><td>Stack</td><td>Python, Jupyter, Pandas, TensorFlow</td></tr>
+    </table>
+
+    <h2>How the gap happened</h2>
+    <p>My final year at IIT Kharagpur was 2019–20, and it did not finish the way it was supposed to. Covid sent everyone home midway through, and the last semester dissolved into a laptop in a bedroom. I had already been placed with HSBC back in December 2019. HSBC then moved the joining date to October 2020.</p>
+    <p>So there was a hole: roughly March to September, nothing scheduled, and a strong suspicion that sitting still was the wrong response. Futuryze filled it. It started as a project, not a job — the distinction matters, because nobody was paying me to be cautious.</p>
+
+    <h2>What we actually did</h2>
+    <p>The first phase was not machine learning. It was translation.</p>
+    <ul>
+      <li><strong>Understand what the firm already did.</strong> Ashwath had strategies he traded on. They were discretionary in the sense that mattered — a set of rules living in a person rather than a script. My first job was to sit with him, pull the rules out, and write down what he actually meant.</li>
+      <li><strong>Codify them.</strong> Those rules became strategies in code, with the entry, exit and risk conditions stated explicitly enough that a machine could disagree with them.</li>
+      <li><strong>Backtest them honestly.</strong> Ten years of one-minute OHLC data, multiple indicators, and a backtesting engine built for the purpose. One-minute bars over a decade is a lot of rows, which is why the repo has three different time-series database adapters in it.</li>
+      <li><strong>Only then, try to predict.</strong> With the existing strategies running and measurable, we moved on to building new ones and training models to forecast where price was going.</li>
+    </ul>
+    <p>The order was the point. Codifying what already worked gave us a baseline that a model had to beat, not a green field where any positive backtest looks like progress.</p>
+
+    <h2>What's actually in the repository</h2>
+    <p>The GitHub repository undersells this badly — it has a nine-line README and looks like a notebook dump. What's in it:</p>
+    <ul>
+      <li><code>DLPriceModel.py</code> — 35 KB, a deep-learning price model, the "try to predict" phase.</li>
+      <li><code>gui_backtest.py</code> — 17 KB, a GUI for running backtests. Nobody asked for this. I built it because reading results out of a notebook cell is a terrible way to form an opinion, and I needed to form a lot of them.</li>
+      <li><code>indicators.py</code> — 11 KB of indicator implementations, the shared vocabulary everything else is expressed in.</li>
+      <li><code>charts.py</code> plus a <code>charts/</code> directory of generated SVGs.</li>
+      <li><code>q-trader.py</code> — a trading runner, as distinct from a backtester.</li>
+      <li><code>db/</code> — <strong>three separate time-series backends</strong>: an AWS MySQL adapter, a QuestDB importer, and a TimescaleDB schema. Plus the scrapers that got the data in.</li>
+      <li>A 746 KB <code>notebook.ipynb</code>, and <code>data/SPY.csv</code>.</li>
+    </ul>
+
+    <!-- TODO(piku): the numbers. Return, capital, drawdown, Sharpe, whatever is real and shareable — or say plainly why there is no number. -->
+    <!-- TODO(piku): how the engagement ended — did the system go live at Futuryze? Is Ashwath still running it? -->
+    <!-- TODO(piku): what the model actually achieved versus the codified discretionary strategies. Did ML beat phase one? -->
+    <!-- TODO(piku): would you do the ML phase at all, knowing what you know now? -->
+
+    <h2>What I took from it</h2>
+    <p><strong>Codify the baseline before you model.</strong> The most valuable three months were the ones where no model existed, only a person's rules made explicit.</p>
+    <p><strong>Backtest infrastructure is the product.</strong> Three database adapters sounds like over-engineering until you remember that one-minute bars over ten years makes the query engine the bottleneck, not the strategy.</p>
+    <p><strong>Numbers or it didn't happen.</strong> Which is why the honest version of this page still has a hole in it.</p>
+
+    <h2>Read the code</h2>
+    <p><a href="https://github.com/pikujs/Algo-Trading" target="_blank" rel="noopener">github.com/pikujs/Algo-Trading ↗</a> — and ignore the README.</p>
+
+    <p class="note"><a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

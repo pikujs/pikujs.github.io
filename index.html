@@ -37,6 +37,7 @@
       <li><a href="#work">Work</a></li>
       <li><a href="#history">History</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="resume/">Resume</a></li>
     </ul>
     <a class="cta" href="#contact">Say hello</a>
   </div>
@@ -127,7 +128,8 @@
       </div>
     </div>
     <p style="margin:-28px 0 36px; max-width:56ch; color:var(--muted); font-size:15px">
-      A cross-section, not the whole archive — seven things I built and can still talk you through.</p>
+      A cross-section, not the whole archive — the things I built and can still talk you through.
+      <a href="work/">See every project →</a></p>
 
     <div class="filters" id="filters" role="group" aria-label="Filter by category">
       <button data-cat="All" aria-pressed="true">All</button>
@@ -137,68 +139,79 @@
     </div>
 
     <div class="work" id="workgrid">
-      <a class="card" data-cat="Software" href="https://github.com/pikujs/telegram-acp-client" target="_blank" rel="noopener">
+      <a class="card" data-cat="Software" href="work/telegram-acp-client.html">
         <div class="shot"><div class="glyph">telegram</div></div>
         <div class="body">
           <div class="tags"><span>Python</span><span>ACP</span><span>Telegram</span><span>2026</span></div>
           <h3>telegram-acp-client</h3>
-          <p>Telegram as a client for the Agent Client Protocol — a coding agent you can drive from a chat window.</p>
-          <div class="meta"><span>Open source</span><span>Code ↗</span></div>
+          <p>Telegram as a client for the Agent Client Protocol — a coding agent you drive from a chat window. Built, used daily, then retired when the workflow moved.</p>
+          <div class="meta"><span>Side project</span><span>Read the story →</span></div>
         </div>
       </a>
 
 
-      <a class="card" data-cat="Creative" href="https://museit.pikujs.com" target="_blank" rel="noopener">
+      <a class="card" data-cat="Software" href="work/herdr-agent-gateway.html">
+        <div class="shot"><div class="glyph">gateway</div></div>
+        <div class="body">
+          <div class="tags"><span>JavaScript</span><span>Agents</span><span>Retired</span><span>2026</span></div>
+          <h3>Herdr Agent Gateway</h3>
+          <p>Orchestration for a fleet of coding agents across several machines. Built in September, retired in November — because Herdr shipped it natively.</p>
+          <div class="meta"><span>Side quest</span><span>Read the story →</span></div>
+        </div>
+      </a>
+
+
+      <a class="card" data-cat="Software" href="work/museit.html">
         <div class="shot"><div class="glyph">museit</div></div>
         <div class="body">
-          <div class="tags"><span>React</span><span>Web</span><span>Music</span><span>2026</span></div>
+          <div class="tags"><span>Python</span><span>AI</span><span>Backend</span><span>Beta</span></div>
           <h3>Museit</h3>
-          <p>Music, made together — a web app for searching tracks and building playlists with other people.</p>
-          <div class="meta"><span>Live</span><span>museit.pikujs.com ↗</span></div>
+          <p>Artists train models on their own style; listeners generate, remix and edit with it. A product of Radhikaal Technologies — I build the AI and the backend.</p>
+          <div class="meta"><span>Client · Radhikaal</span><span>Read the story →</span></div>
         </div>
       </a>
 
 
-      <div class="card" data-cat="Research">
+      <a class="card" data-cat="Research" href="work/crop-disease-uav.html">
         <div class="shot"><div class="glyph">crop</div></div>
         <div class="body">
           <div class="tags"><span>Deep Learning</span><span>Python</span><span>Robotics</span><span>2020</span></div>
           <h3>Crop disease from a UAV</h3>
-          <p>B.Tech thesis: identify crop disease from aerial imagery and run the model on the drone, not in a datacentre.</p>
-          <div class="meta"><span>Thesis</span><span>2020</span></div>
+          <p>B.Tech thesis: find crop disease from the air, decide on the drone's own processor, and spray the plant that actually needs it.</p>
+          <div class="meta"><span>Thesis · published</span><span>Read the story →</span></div>
         </div>
-      </div>
+      </a>
 
 
-      <a class="card" data-cat="Research" href="https://github.com/pikujs/Algo-Trading" target="_blank" rel="noopener">
+      <a class="card" data-cat="Research" href="work/algo-trading.html">
         <div class="shot"><div class="glyph">algo</div></div>
         <div class="body">
-          <div class="tags"><span>Python</span><span>Jupyter</span><span>Data</span><span>2021</span></div>
-          <h3>Algo-Trading</h3>
-          <p>Algorithmic trading strategies, backtested and honestly reported — including the ones that lose.</p>
-          <div class="meta"><span>Open source</span><span>Code ↗</span></div>
+          <div class="tags"><span>Python</span><span>TensorFlow</span><span>Trading</span><span>2020</span></div>
+          <h3>Algo trading for Futuryze</h3>
+          <p>Codified an investment firm's discretionary strategies, backtested them over ten years of one-minute data, then tried to teach a model to find better ones.</p>
+          <div class="meta"><span>Client project</span><span>Read the story →</span></div>
         </div>
       </a>
 
 
-      <a class="card" data-cat="Software" href="https://github.com/pikujs/dotemacs" target="_blank" rel="noopener">
+      <a class="card" data-cat="Software" href="work/emacs.html">
         <div class="shot"><div class="glyph">dotemacs</div></div>
         <div class="body">
-          <div class="tags"><span>Emacs Lisp</span><span>Org</span><span>2023</span></div>
-          <h3>dotemacs</h3>
-          <p>The Emacs configuration I actually type in — one file tree that has outlived four laptops.</p>
-          <div class="meta"><span>Open source</span><span>Code ↗</span></div>
+          <div class="tags"><span>Emacs Lisp</span><span>Org</span><span>Doom</span></div>
+          <h3>How I use Doom Emacs</h3>
+          <p>A literate config tangled from one org file, org as the centre of the work, agents living in the editor, and a graveyard of modules I stopped using.</p>
+          <div class="meta"><span>Note</span><span>Read the story →</span></div>
         </div>
       </a>
 
 
-      <a class="card" data-cat="Creative" href="https://github.com/pikujs/herimp-500map" target="_blank" rel="noopener">
+      <a class="card" data-cat="Creative" href="work/herimp-500map.html">
         <div class="shot"><div class="glyph">hercules</div></div>
         <div class="body">
-          <div class="tags"><span>JavaScript</span><span>MIDI</span><span>Mixxx</span><span>2026</span></div>
+          <div class="tags"><span>JavaScript</span><span>MIDI</span><span>Mixxx</span><span>2024 —</span></div>
           <h3>Hercules Inpulse 500 · Mixxx</h3>
-          <p>Controller mappings for Mixxx: four decks, an alternative EQ layout, aux-in handling — built on the community mapping, for the way I actually play.</p>
-          <div class="meta"><span>Contribution</span><span>Code ↗</span></div>
+          <p>Two physical decks, four logical ones. A switching layout for Mixxx that never loses the deck you were about to touch.</p>
+          <div class="meta"><span>Personal fork</span><span>Read the story →</span></div>
         </div>
       </a>
 
@@ -226,9 +239,12 @@
       <p>Newest first. The IIT years get their own block below, because everything in them overlaps.</p>
     </div>
     <div class="proc">
-      <div><b>2020 —</b><h3>Software Engineer · HSBC Tech</h3><p>September 2020 to now. Enterprise software, in a bank.</p></div>
-      <div><b>2019</b><h3>Technical Intern · Learteq Solutions</h3><p>Summer 2019.</p></div>
-      <div><b>2018</b><h3>Technical Intern · IBM Cognitive Computing</h3><p>Winter 2018.</p></div>
+      <div><b>2020 —</b><h3>Software Engineer · HSBC</h3><p>Six years, three promotions. Building a data warehouse and analytics platform for the Cash Equities business — the kind of system where "it works on my machine" has a different meaning.</p></div>
+      <div><b>2020</b><h3>Algo trading system · Futuryze</h3><p>March to September, in the gap between a final year cut short by Covid and a delayed start date. Worked with the founder to codify his discretionary strategies, backtest them over ten years of one-minute data, then build new ones and train models on top.</p></div>
+      <div><b>2019</b><h3>Technical Intern · Learteq Solutions</h3><p>Summer 2019. Binary classification and a rating system to predict learner outcomes, deployed as a REST API in Docker on Azure.</p></div>
+      <div><b>2018</b><h3>Technical Intern · IBM Cognitive Computing</h3><p>Winter 2018. Classified legal texts and contracts for regulatory compliance with an NLP pipeline and a BiLSTM.</p></div>
+      <div><b>2017–18</b><h3>Web Developer · GlobalMUN, IIT Kharagpur</h3><p>Built the site behind the publicity and online operations for Global MUN 2018.</p></div>
+      <div><b>2016</b><h3>Web Developer · Flipshope</h3><p>Diwali campaign page reaching 5,000+ viewers, and the Chrome extension changes to carry the offers.</p></div>
     </div>
 
     <div class="sec-head" style="margin-top:64px">
@@ -301,7 +317,7 @@
       <a href="https://github.com/pikujs" target="_blank" rel="noopener"><span>GitHub</span><span>/pikujs ↗</span></a>
       <a href="https://gitlab.pikujs.com" target="_blank" rel="noopener"><span>GitLab</span><span>gitlab.pikujs.com ↗</span></a>
       <a href="https://www.linkedin.com/in/pikujs" target="_blank" rel="noopener"><span>LinkedIn</span><span>/in/pikujs ↗</span></a>
-      <a href="img/resume.pdf"><span>Resume</span><span>PDF ↗</span></a>
+      <a href="resume/"><span>Resume</span><span>Full CV ↗</span></a>
     </div>
   </div>
 </section>

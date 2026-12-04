@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museit — a music style training platform — Nirmaan J Sarkar</title>
+<meta name="description" content="A music style training platform: artists train models on their own style, and listeners generate, remix and edit with it. A product of Radhikaal Technologies.">
+<link rel="canonical" href="https://pikujs.com/work/museit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Museit — a music style training platform">
+<meta property="og:description" content="Artists train models on their own style. Listeners generate, remix and edit with it. A product of Radhikaal Technologies.">
+<meta property="og:url" content="https://pikujs.com/work/museit.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../work/">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Client product · Ongoing</div>
+    <h1>Museit</h1>
+    <p class="lede">A music style training and sharing platform. Artists train models on their own style; listeners then generate, remix and edit with the style of an artist they choose. Museit is a product of <strong>Radhikaal Technologies</strong>.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Product of</td><td>Radhikaal Technologies</td></tr>
+      <tr><td>Started by</td><td>Abhay Chakravarthy and me</td></tr>
+      <tr><td>Abhay</td><td>Frontend</td></tr>
+      <tr><td>Me</td><td>Backend, AI features, deployment</td></tr>
+      <tr><td>Status</td><td>Accepting beta users for testing</td></tr>
+      <tr><td>Site</td><td><a href="https://museit.pikujs.com" target="_blank" rel="noopener">museit.pikujs.com ↗</a></td></tr>
+    </table>
+
+    <h2>What Museit is</h2>
+    <p>Two audiences, one platform, and they meet in the middle.</p>
+    <p>A trained musician has a style. It's the thing they spent years building and can't easily hand over — the tone, the phrasing, the way a part moves. Museit gives them somewhere to train a model on it, deliberately, and then share that style as something other people can use.</p>
+    <p>On the other side is the person who doesn't make music but knows exactly what they want to hear. They pick an artist's style and generate, remix or edit with it — not a generic model's impression of "in the style of", but a model an artist trained on purpose.</p>
+    <p>The interesting part is that both sides have to trust the same system: the artist that their style is represented honestly, and the listener that what they get back is worth having.</p>
+
+    <h2>How it started</h2>
+    <p>Museit began as an idea between Abhay Chakravarthy and me. He's a friend from my IIT Kharagpur days, which means we'd already spent years arguing about music before it occurred to either of us to build something with it.</p>
+    <p>The argument I brought to it was about who ends up better off. Audio generation was arriving quickly, and the direction of its economics was hard to miss: the models were being trained on music that belonged to artists, and the artists were, at best, an afterthought in the transaction. My proposal was that we build the other way round — something explicitly for the artists, so they could make money out of the AI era instead of being raw material for it.</p>
+    <p>The mechanism is the whole idea. An artist trains a model on their own style and shares it. Their style stops being something that only exists one room or one recording at a time, and becomes something other people can use — with their consent, and with them paid for it. That's what the reach means: a musician's style can end up in front of orders of magnitude more people than the musician can personally perform for.</p>
+    <p>Everything since has been working out how much of that to build before showing it to anyone.</p>
+
+    <!-- TODO(piku): when and where the conversation actually happened — one line is enough. -->
+    <!-- TODO(piku): what the first working version could actually do, versus what it does now. -->
+
+    <h2>Who builds what</h2>
+    <p>Abhay handles the frontend. I work on the backend, the AI features, deployment, and the rest of the infrastructure that has to exist before any of it is usable. It's a clean split in the sense that matters: the interface is his problem and the model, data and servers are mine.</p>
+    <p>The product belongs to Radhikaal Technologies. Mine is a contributing role, not an ownership claim — which is a different shape of work from most of what's on this site, and worth being precise about.</p>
+
+    <h2>What I build</h2>
+    <ul>
+      <li><strong>The AI layer</strong> — its own service, sitting alongside the core rather than inside it, so the intelligence can be iterated on and swapped without dragging the product along with it. Style training, generation, remixing and editing all live here.</li>
+      <li><strong>The backend and core services</strong> — the API, the data model, and the parts that have to stay correct when a model is being trained in one place and used in another.</li>
+      <li><strong>The content management layer</strong> — so the product can be run by people who don't want to touch a database.</li>
+      <li><strong>Deployment and infrastructure</strong> — its own repository, deployed the way everything else of mine is deployed.</li>
+    </ul>
+
+    <h2>Why it lives in many repositories</h2>
+    <p>Core, AI, content management, frontend, deployment, plus a marketing site and two test suites. That sounds like sprawl and it isn't: those are four things that change at different rates, one deployment boundary, one surface for people who aren't using the product yet, and two test suites that grew large enough to deserve their own home.</p>
+    <p>There's also a second-generation frontend in there. It exists because the first one got the product to a working state and then stopped being the right shape — a rewrite that happens once you know what you're building, rather than at the start when it's still speculation.</p>
+
+    <h2>Beta</h2>
+    <p><strong>We're accepting beta users now.</strong> Both sides of the platform need testers: artists willing to train a model on their own style and tell us where it fails, and listeners who want to try generating and remixing with one.</p>
+    <p>If that's you, <a href="https://museit.pikujs.com" target="_blank" rel="noopener">museit.pikujs.com</a> is where it lives, and <a href="mailto:pikujs@gmail.com">pikujs@gmail.com</a> reaches me directly.</p>
+
+    <!-- TODO(piku): proposed launch date, once there is one you're willing to put in public. -->
+
+    <h2>Building with someone else</h2>
+    <p>Most of the work on this site is mine end to end: I decide the shape, I own the consequences, and if it's wrong there's nobody else to blame. Museit is the opposite arrangement, and it has been the more valuable one.</p>
+    <p>Someone else owns the product and someone else owns the interface. That means the requirements aren't mine to invent, "good enough" is a negotiation rather than a judgement call, and the measure of my work is whether the thing does what the business needs rather than whether I find it interesting. The AI layer is the clearest example — I would happily spend another year on it, and the correct answer is to ship what the product needs and leave the rest.</p>
+
+    <!-- TODO(piku): users and monthly cost, and what breaks when two people train or edit at once. -->
+
+    <p class="note"><a href="https://museit.pikujs.com" target="_blank" rel="noopener">museit.pikujs.com ↗</a> · <a href="../work/">← All work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

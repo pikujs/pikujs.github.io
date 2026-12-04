@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pikujs.com/</loc><lastmod>2026-11-10</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pikujs.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pikujs.com/resume/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://pikujs.com/work/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://pikujs.com/work/homelab.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/algo-trading.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/herdr-agent-gateway.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/museit.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/telegram-acp-client.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/emacs.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/crop-disease-uav.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pikujs.com/work/herimp-500map.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://pikujs.com/privacy/</loc><lastmod>2026-11-10</lastmod><priority>0.3</priority></url>
   <url><loc>https://pikujs.com/terms/</loc><lastmod>2026-11-10</lastmod><priority>0.3</priority></url>
 </urlset>

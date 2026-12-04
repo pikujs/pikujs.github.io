@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The homelab — five servers, one flake — Nirmaan J Sarkar</title>
+<meta name="description" content="Five servers, a laptop and a workstation in one Nix flake: one front door, SSO on everything, encrypted secrets, and an agent skill for every service.">
+<link rel="canonical" href="https://pikujs.com/work/homelab.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The homelab — five servers, one flake">
+<meta property="og:description" content="What it takes to run your own everything: declarative hosts, one front door, SSO, encrypted secrets, and agents that can operate it.">
+<meta property="og:url" content="https://pikujs.com/work/homelab.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../work/">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Infrastructure · ongoing</div>
+    <h1>The homelab</h1>
+    <p class="lede">Five servers, a laptop and a workstation, all described in one Nix flake. This is the part of the site that makes the rest of it checkable: when I say a stack holds up, there is a machine here that has been holding it up.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Machines</td><td>Five servers, a laptop and a workstation</td></tr>
+      <tr><td>Managed by</td><td>Nix flakes — one directory per host, one shared module</td></tr>
+      <tr><td>Public entry</td><td>One wildcard DNS record, one host terminating TLS, one reverse proxy</td></tr>
+      <tr><td>Auth</td><td>SSO in front of every subdomain</td></tr>
+      <tr><td>Secrets</td><td>Per service, encrypted, in the same repository as the config</td></tr>
+      <tr><td>Operations</td><td>An agent skill for every service, so an agent can administer what I run</td></tr>
+    </table>
+
+    <h2>What I need from it</h2>
+    <p>A homelab is not a smaller datacentre. It has different requirements, and being honest about them is the only way the thing survives contact with a Tuesday evening:</p>
+    <ul>
+      <li><strong>One front door.</strong> Everything public arrives through a single host that terminates TLS. No service gets its own certificate chore, and no service gets to invent its own exposure.</li>
+      <li><strong>Authentication before anything else.</strong> SSO sits in front of every subdomain, so adding a service doesn't add a password.</li>
+      <li><strong>Rebuildable, not precious.</strong> A host is a directory. If a machine dies, the directory is the machine.</li>
+      <li><strong>Secrets next to the config.</strong> Encrypted, versioned, and reviewable in a diff — not in a wiki, not in my head.</li>
+      <li><strong>Reviewable changes.</strong> Every deploy has a review step before it applies, because the failure mode of declarative infrastructure is applying a mistake everywhere at once.</li>
+      <li><strong>Operable by an agent.</strong> The newest requirement, and the one that changed the design most: if an agent is going to run administrative tasks, the knowledge of how to run them has to be written down.</li>
+    </ul>
+
+    <!-- TODO(piku): replace or extend the requirements with your own words — the ones that made you build it this way. -->
+
+    <h2>The shape of it</h2>
+    <p>A wildcard DNS record points at the router. The router forwards only web traffic to a single machine, and that machine does two jobs: it terminates TLS with Let's Encrypt certificates, and it reverse-proxies to services that live across the rest of the cluster. Everything else stays internal.</p>
+    <p>That one decision removes most of the operational surface. There is exactly one place where certificates are renewed, one place where a new service is published, and one place to look when a subdomain stops answering. The SSO provider sits on the same host, in front of the proxy, so the authentication decision happens before a request ever reaches an application.</p>
+
+    <h2>The machines</h2>
+    <p>Five servers, numbered rather than named for their roles, because roles move. The hostnames they actually answer to are the numbered names prefixed with the site's own — the flake targets stay short and the machines stay descriptive.</p>
+    <p>The laptop is the interesting one: it runs CachyOS, not NixOS, so it is managed by Home Manager instead of a system flake. Declarative user environments on a non-declarative distribution is the compromise that keeps the laptop usable and the dotfiles honest. It has its own review and deploy scripts, because if applying a home configuration is annoying, you stop doing it carefully.</p>
+
+    <h2>One flake, one directory per host</h2>
+    <p>The repository is deliberately boring:</p>
+    <ul>
+      <li><code>flake.nix</code> as the entry point, defining every host.</li>
+      <li><code>common.nix</code> for what all machines share — which is the only reason five hosts stay maintainable by one person.</li>
+      <li>One directory per server, each with its own configuration and modules.</li>
+      <li><code>config.json</code> holding the address and user for each target, so the deploy scripts don't need to know anything about the network.</li>
+      <li><code>scripts/</code> with the review and deploy pairs — <em>look at the diff</em>, then <em>apply the diff</em>.</li>
+      <li><code>modules/</code> for things that aren't a host: MCP servers, the agent CLIs, terminal and editor dotfiles.</li>
+    </ul>
+    <p>Secrets live in their own directory tree, one folder per service, encrypted before they ever meet git. That layout is the reason adding a service is a small, reviewable diff rather than an afternoon of <code>ssh</code> and prayer.</p>
+
+    <h2>What actually runs on it</h2>
+    <p>By category, because the specific list changes every month:</p>
+    <ul>
+      <li><strong>Files and documents</strong> — Nextcloud with Collabora for editing, and Paperless for anything that should be a scanned PDF instead of a drawer.</li>
+      <li><strong>Development</strong> — a self-hosted GitLab with runners, and an automated review agent sitting on its merge requests.</li>
+      <li><strong>Media</strong> — PeerTube, because uploading video to someone else's platform was the thing I was trying to stop doing.</li>
+      <li><strong>Communication</strong> — a Matrix homeserver.</li>
+      <li><strong>Knowledge and search</strong> — Karakeep for bookmarks, Meilisearch behind it, and Honcho holding long-term memory for the agents.</li>
+      <li><strong>Business operations</strong> — InvenTree for physical stock, Firefly III for money, OpenProject for work.</li>
+      <li><strong>Observability</strong> — ActivityWatch for where the time actually goes, and a ClickHouse-backed analytics layer.</li>
+      <li><strong>Storage</strong> — Garage for S3-compatible object storage, which is what makes the backups possible.</li>
+    </ul>
+
+    <h2>Agents as operators</h2>
+    <p>This is the part I'd point at first. Alongside the host configs sits a directory of agent skills — roughly one per service. Not documentation for humans: instructions an agent loads before it touches GitLab, Nextcloud, Authentik, Paperless, InvenTree, Firefly, PeerTube, the Matrix server, the proxy, the object store, or the secrets.</p>
+    <p>Each skill is the distilled version of "how to administer this without breaking it" — the commands, the order they go in, and the traps. The consequence is that routine administration stops being a thing I have to remember, and starts being a thing I can dispatch. It also means the knowledge is versioned next to the machine it applies to, so when a service is upgraded, its skill gets upgraded in the same review.</p>
+    <p>There is a certain circularity to it — agents running the infrastructure that runs the agents — and the honest answer is that it is circular, deliberately, and it has been the single largest change in how this lab is operated.</p>
+
+    <!-- TODO(piku): how much did the agent-skill approach actually change your week? One concrete before/after. -->
+
+    <h2>Deep dives</h2>
+    <p>The rest of this is too specific to sit on one page. These are the pieces worth their own article:</p>
+    <ul>
+      <li>Reverse proxy and TLS — one front door, wildcard certificates, and what broke</li>
+      <li>Authentication — moving to SSO, and the blueprint approach to identity configuration</li>
+      <li>Secrets — encrypted at rest, reviewable in a diff</li>
+      <li>Storage — object storage and what it made possible</li>
+      <li>Backups — the only feature that matters if it has never been restored</li>
+      <li>Monitoring — knowing something is wrong before a user does</li>
+      <li>Agents and skills — one skill per service, and what that changed</li>
+    </ul>
+
+    <!-- TODO(piku): write each deep dive, then replace the list items above with links. -->
+    <!-- TODO(piku): hardware — what the five machines actually are, without publishing addresses. -->
+
+    <p class="note"><a href="../work/">← All work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herdr Agent Gateway — a side quest I retired — Nirmaan J Sarkar</title>
+<meta name="description" content="I built orchestration for a fleet of coding agents across three machines, ran it for two months, then deleted it because the platform shipped it natively.">
+<link rel="canonical" href="https://pikujs.com/work/herdr-agent-gateway.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Herdr Agent Gateway — a side quest I retired">
+<meta property="og:description" content="Built in September 2026, retired in November. Here is what it did, why deleting it was the correct outcome, and what replaced it.">
+<meta property="og:url" content="https://pikujs.com/work/herdr-agent-gateway.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Side quest · 2026 · Retired</div>
+    <h1>Herdr Agent Gateway</h1>
+    <p class="lede">I built orchestration tooling for a fleet of coding agents spread across several machines, ran it, maintained it, and then deleted it — because the thing I was wrapping shipped the feature itself. Deleting it was the point.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Lived</td><td>13 September 2026 → 7 November 2026, about eight weeks</td></tr>
+      <tr><td>Size</td><td>18 commits, JavaScript, MIT</td></tr>
+      <tr><td>Status</td><td><strong>Retired.</strong> Repository deprecated, marked <code>[DEPRECATED / RETIRED]</code></td></tr>
+      <tr><td>Replaced by</td><td>Herdr CLI v0.9.5+ and Herdr Core (<code>hc</code>)</td></tr>
+    </table>
+
+    <h2>The problem</h2>
+    <p>If you run coding agents — Pi, Claude Code, OpenCode, Codex, Cursor, Hermes, Antigravity — on more than one machine, you acquire a question you did not have before: <em>which agent is running where, in which project directory, and in what state?</em></p>
+    <p>The machines are not exotic. Three, in my case: <code>mini</code>, <code>predator</code> and <code>server1</code> — named the way machines you SSH into always end up being named. Each had its own terminals, its own agent sessions, and no shared answer. You end up SSHing around to find out whether the thing you started forty minutes ago is working, waiting, or dead.</p>
+    <p>That's what I built: a single command-line executable, <code>herdr-agent-gateway</code>, plus a universal agent skill so any agent on any of those machines knew how to talk to it.</p>
+
+    <h2>Why it existed at all</h2>
+    <p>Herdr was already a terminal multiplexer built for coding agents, and it was good at what happened <em>inside</em> one machine. What it didn't do, in September 2026, was span several of them. So the gateway sat in that gap: it enumerated agents across the fleet and gave a uniform way to prompt one, read its output, and wait for it to finish.</p>
+    <p>It worked. That is the whole point of the next section.</p>
+
+    <h2>The retirement</h2>
+    <p>In November Herdr shipped v0.9.5 and Herdr Core. Multi-machine agent orchestration and terminal control became native, and once a feature is native, a wrapper around it is not a layer — it's debt with a maintenance schedule. The replacement was not partial:</p>
+    <table>
+      <tr><th>What the gateway did</th><th>What the platform now does</th></tr>
+      <tr><td>Start and inspect an agent</td><td><code>herdr agent start</code>, <code>herdr agent read</code></td></tr>
+      <tr><td>Send a prompt and block until the turn ends</td><td><code>herdr agent prompt --wait</code>, <code>herdr agent wait</code></td></tr>
+      <tr><td>Split a pane, run a command, wait on its output</td><td><code>herdr pane split</code>, <code>herdr pane run</code>, <code>herdr pane wait-output</code></td></tr>
+      <tr><td>Dispatch to a remote machine</td><td><code>herdr --machine &lt;label-or-id&gt; agent …</code>, <code>herdr machine status</code></td></tr>
+      <tr><td>Cluster-wide background processes</td><td><code>hc ls</code>, <code>hc run --bg</code></td></tr>
+    </table>
+    <p>Every row above is a thing I wrote, and every row above is now someone else's responsibility. The follow-through was the interesting part: I didn't just archive it. I removed every reference to the repository — the Nix flake inputs and the global agent skills across the fleet — so that nothing could quietly keep depending on a tool I had stopped believing in.</p>
+
+    <h2>What I took from it</h2>
+    <p><strong>A wrapper around someone else's state has no moat.</strong> The gateway was useful exactly as long as Herdr's own model stayed narrow. It owned no state, defined no protocol, and could not be the place where the interesting decisions lived. When the owner of the session model decided to expose it, my layer became a translation of a translation.</p>
+    <p><strong>Retiring a tool is a feature, not a failure.</strong> The annoying outcome would have been defending it — keeping a second way to start agents alive because I wrote it. Two ways to do the same thing is how a fleet becomes unpredictable.</p>
+    <p><strong>Eight weeks is a fine lifespan for a bridge.</strong> I would rather build the thing that unblocks the fleet today and delete it in November than spend those eight weeks predicting which features the platform would ship.</p>
+
+    <!-- TODO(piku): what did it feel like when the upstream shipped it — relief or disappointment? -->
+
+    <h2>Read the retired code</h2>
+    <p><a href="https://github.com/pikujs/herdr-agent-gateway" target="_blank" rel="noopener">github.com/pikujs/herdr-agent-gateway ↗</a> — archived, and it says so at the top of the README.</p>
+
+    <p class="note"><a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

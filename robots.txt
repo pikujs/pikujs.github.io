@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /mockups/
 Disallow: /docs/
+Disallow: /TODOs.md
 
 Sitemap: https://pikujs.com/sitemap.xml

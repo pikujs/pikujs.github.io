@@ -84,7 +84,7 @@ nav .cta{font-size:13px; font-weight:600; text-decoration:none; padding:9px 16px
 /* ---------- sections ---------- */
 section{padding:clamp(64px,8vw,116px) 0}
 .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap}
-.sec-head h2{margin:0; font-size:clamp(30px,4.4vw,56px); letter-spacing:-.03em; font-weight:600; line-height:1}
+.sec-head h1,.sec-head h2{margin:0; font-size:clamp(30px,4.4vw,56px); letter-spacing:-.03em; font-weight:600; line-height:1}
 .sec-head p{margin:0; max-width:42ch; color:var(--muted); font-size:15px}
 
 /* what we do */

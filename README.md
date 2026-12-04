@@ -13,15 +13,42 @@ Live at [pikujs.com](https://pikujs.com) on GitHub Pages.
 
 ```
 index.html          homepage — hero, what I do, work, history, about, off the clock, contact
-privacy/index.html  privacy policy   → /privacy/
-terms/index.html    terms of use     → /terms/
+resume/index.html   full CV            → /resume/
+work/               one page per project, linked from the homepage cards
+privacy/index.html  privacy policy     → /privacy/
+terms/index.html    terms of use       → /terms/
 404.html            404, served by GitHub Pages
 css/site.css        one stylesheet for every page
 js/palette.js       palette switching only
-img/                hero, photos, resume.pdf
+img/                hero, photos
 robots.txt          sitemap pointer, blocks /mockups/ and /docs/
-sitemap.xml         three public URLs
+sitemap.xml         public URLs
 ```
+
+## Project pages
+
+A card either links to `work/<slug>.html` or, if there is nothing worth reading,
+stays a `<div class="card">` with no `href`. **Never link a card to a repository
+that does not contain the thing the card claims.**
+
+To add one: copy `work/herdr-agent-gateway.html`, change the `<title>`,
+`description`, `canonical`, `og:*` URLs, the `.label`, `<h1>`, `.lede`, the fact
+table and the sections. The body uses the same `.doc` styles as `privacy/`, so
+there is no new CSS to write. Then update `sitemap.xml` and push.
+
+Each page opens with a fact table — repository, lifespan, status, what replaced
+it — because a case study that has to be decoded is not a case study.
+
+## Placeholders
+
+Unfinished sections are marked `<!-- TODO(piku): … -->` in the HTML. They do not
+render, and every one of them is a hook to expand later:
+
+```sh
+grep -rn 'TODO(piku)' work/ resume/
+```
+
+Delete the comment when the section is written.
 
 ## Palettes
 
@@ -60,7 +87,11 @@ direction-research report) and never deploy.
 
 The work grid is hand-written HTML in `index.html`: copy an existing `<a class="card">`
 block, set `data-cat` to `Software`, `Research` or `Creative`, and update the tags,
-title, summary and `href`. Linked cards get `Code ↗`; unlinked ones show the year.
+title, summary and `href`.
+
+A card has exactly one job: get a reader to a page that is worth the click. If the
+project has a story, that story is a `work/` page. If it does not, the card is a
+`<div>` with no `href` and shows a year — it is a list entry, not a link.
 
 ## Credits
 
@@ -68,5 +99,7 @@ title, summary and `href`. Linked cards get `Code ↗`; unlinked ones show the y
 - Typefaces: Instrument Serif and Inter Tight via Google Fonts.
 - Layout and copy are original; nothing is left from the site's earlier
   Bootstrap/jQuery theme.
+- `img/resume.pdf` is a 2019 student CV and is **not linked** from anywhere. The
+  `/resume/` page replaced it. Delete the file once nothing points at it.
 
 MIT licensed — see [LICENSE](LICENSE).

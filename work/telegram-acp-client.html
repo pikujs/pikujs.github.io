@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>telegram-acp-client — retired — Nirmaan J Sarkar</title>
+<meta name="description" content="A Telegram client for the Agent Client Protocol: multi-bot, threaded agent sessions, live diffs in a chat window. Built, used, then retired when the workflow moved.">
+<link rel="canonical" href="https://pikujs.com/work/telegram-acp-client.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="telegram-acp-client — retired">
+<meta property="og:description" content="A coding agent you could drive from a chat window. It worked, I used it, and then I stopped needing it.">
+<meta property="og:url" content="https://pikujs.com/work/telegram-acp-client.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Side project · 2026 · Retired</div>
+    <h1>telegram-acp-client</h1>
+    <p class="lede">A Telegram client for the Agent Client Protocol — a coding agent you could drive from a chat window, from anywhere. I built it, used it daily, and then stopped needing it. This is what it did and why it's retired.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Lived</td><td>March 2026 → May 2026</td></tr>
+      <tr><td>Stack</td><td>Python, Agent Client Protocol, Telegram Bot API</td></tr>
+      <tr><td>Status</td><td><strong>Retired.</strong> Still readable, no longer the way I work</td></tr>
+      <tr><td>Replaced by</td><td>A different workflow, not a different bot</td></tr>
+    </table>
+
+    <h2>The idea</h2>
+    <p>The Agent Client Protocol is a JSON-RPC standard for talking to a coding agent: it exposes file manipulation, terminal execution and multi-step reasoning behind a structured interface with a human approval step. Any ACP-compatible agent can sit behind it — Gemini CLI, Claude Code, Codex, and others.</p>
+    <p>If the agent is behind a protocol, the client doesn't have to be a terminal. Mine was Telegram. The pitch was simple: start a task from your phone, watch it work, approve the diff, and come back to a finished branch.</p>
+
+    <h2>What it actually did</h2>
+    <ul>
+      <li><strong>Multiple bots from one installation.</strong> Each bot with its own config, token and workspace history — so different projects didn't share a brain.</li>
+      <li><strong>Threaded sessions.</strong> Full support for Telegram forum topics: a separate agent session per thread in the same chat.</li>
+      <li><strong>Live streaming.</strong> Native <code>sendMessageDraft</code> (Bot API 9.3+) for animated text updates with no "edited" tag hanging off every message.</li>
+      <li><strong>Human-in-the-loop that respected humans.</strong> File edits shown as unified diffs, large diffs split across readable messages, and tool-call history preserved after approval instead of vanishing.</li>
+      <li><strong>Terminal access from a chat.</strong> <code>/shell</code> for background tasks, periodic log flushing back to Telegram, <code>/logs &lt;task_id&gt;</code> to inspect, <code>/kill</code> to stop.</li>
+      <li><strong>Session reliability.</strong> A busy state so overlapping prompts can't corrupt a turn, <code>/historyInject</code> to restore context, and auto-reconnect on restart.</li>
+      <li><strong>Authorization.</strong> Strict username whitelist. It ran against my own agents; nobody else's ID was getting a shell.</li>
+    </ul>
+
+    <h2>Why it's retired</h2>
+    <p>Not because it broke, and not because someone upstreamed it. Because the workflow it served stopped being the workflow I had.</p>
+    <p>Telegram was the right client when the gap was <em>"I'm away from the machine and want to start something."</em> Once my working setup closed that gap differently, the bot became a second way to do the same thing — and a second way to do the same thing is exactly what makes a fleet unpredictable. So it went.</p>
+
+    <!-- TODO(piku): what specifically replaced it? The honest one-liner about the current workflow. -->
+    <!-- TODO(piku): what was the 2am failure mode — sessions dying, stream desync, a diff too big to send? -->
+    <!-- TODO(piku): did anyone else run it? The whitelist suggests not. Say so plainly if so. -->
+
+    <h2>The pattern</h2>
+    <p>This is the second tool on this site with "retired" on it. If you want the general form of the argument, it's in <a href="herdr-agent-gateway.html">Herdr Agent Gateway</a>: a tool that wraps someone else's state should be expected to die the moment the owner exposes that state, and deleting it early is cheaper than defending it.</p>
+
+    <h2>Read the retired code</h2>
+    <p><a href="https://github.com/pikujs/telegram-acp-client" target="_blank" rel="noopener">github.com/pikujs/telegram-acp-client ↗</a></p>
+
+    <p class="note"><a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>

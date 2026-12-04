@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I use Doom Emacs — Nirmaan J Sarkar</title>
+<meta name="description" content="One literate org file tangled into a config on save: org as the centre of the work, coding agents inside the editor, and abandoned modules kept as tombstones.">
+<link rel="canonical" href="https://pikujs.com/work/emacs.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I use Doom Emacs">
+<meta property="og:description" content="A literate config, org as the centre of everything, agents in the editor, and a graveyard of modules I stopped using.">
+<meta property="og:url" content="https://pikujs.com/work/emacs.html">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.dataset.palette=localStorage.getItem('pikujs-palette')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>Pikujs Solutions</a>
+    <a class="back" href="../#work">← All work</a>
+    <a class="cta" href="mailto:pikujs@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="doc">
+    <div class="label">Note · ongoing</div>
+    <h1>How I use Doom Emacs</h1>
+    <p class="lede">One org file, about 1,600 lines, tangled into a working config every time I save it. Org is the centre of the work. In 2026 the coding agents moved in too.</p>
+
+    <table>
+      <tr><th>What</th><th>Detail</th></tr>
+      <tr><td>Base</td><td>Doom Emacs</td></tr>
+      <tr><td>Shape</td><td>A literate <code>config.org</code> tangled to <code>config.el</code> on save</td></tr>
+      <tr><td>Org modules</td><td><code>+journal</code>, <code>+pretty</code>, <code>+roam2</code></td></tr>
+      <tr><td>Agents</td><td><code>agent-shell</code> over the Agent Client Protocol, the <code>pi</code> package, and <code>gptel</code> against a local model</td></tr>
+      <tr><td>Config</td><td>Private, and stays that way</td></tr>
+    </table>
+
+    <h2>Why the config is a document, not a script</h2>
+    <p>The config is not <code>config.el</code>. It is <code>config.org</code> — prose, headings, tables and code blocks, tangled into <code>config.el</code> by <code>org-auto-tangle</code>. Every module has a heading, and where the reasoning isn't obvious from the code, the reasoning is written above it in a sentence.</p>
+    <p>Two things fall out of that which a plain init file can't give you:</p>
+    <ul>
+      <li><strong>A table of contents that is also a map of your habits.</strong> Scrolling the headings is a faster audit of "what is this editor actually for" than reading the code ever is.</li>
+      <li><strong>Explanations that survive.</strong> When you return to a setting eight months later, the reason you set it is in the file, above it, in your own words.</li>
+    </ul>
+    <p>The friction is real — you are editing the source of a document that generates the thing that runs your editor. I added a small function bound to <code>SPC i a</code> that inserts the auto-tangle tag, because typing it by hand was the kind of friction that stops you writing a new section at all.</p>
+
+    <h2>Org is the actual application</h2>
+    <p>Emacs is the host; org-mode is what I use it for. The details that make it mine:</p>
+    <ul>
+      <li><strong>Custom TODO keywords.</strong> Not just <code>TODO</code>/<code>DONE</code>. There is <code>BLOG</code> for writing, <code>GYM</code> for the things that happen outside the chair, <code>PROJ</code> for anything with sub-tasks, <code>VIDEO</code> for editing work, and <code>WAIT</code> for whatever is blocked on somebody else. A task vocabulary is a statement about what your week actually contains.</li>
+      <li><strong>An agenda that hides what's finished.</strong> A custom view groups unfinished tasks by priority — three levels, colour-coded, with the high-priority block first. The default agenda tells you everything; this one tells you what's left.</li>
+      <li><strong>Capture that doesn't interrupt.</strong> Three templates: a todo, a note, a journal entry, each landing in its own file without visiting it. Capture is only useful if it's cheaper than the alternative, which is forgetting.</li>
+      <li><strong>Org lives in a synced folder.</strong> The org directory sits inside Nextcloud, so the same files open on the home machine and the office machine. This is the least glamorous decision in the whole config and the one I'd defend hardest.</li>
+      <li><strong>Roam for the things that aren't tasks.</strong> Notes that need to find each other later, rather than notes that need to be done.</li>
+    </ul>
+    <p>I also wrote per-theme functions that set org headline colours and weights for a given colour scheme, because the default org faces are the only part of a theme that never quite matches. That's the level of pettiness this file operates at, and I'm at peace with it.</p>
+
+    <h2>The agents moved in</h2>
+    <p>This is the part of the config that didn't exist a few years ago, and it's now the first section in the file.</p>
+    <p><code>agent-shell</code> is an Agent Client Protocol client for Emacs — it talks to any ACP agent, whether that's Pi, Gemini CLI, Claude Code or something else. Mine goes through the ACP adapter for Pi, and it authenticates with Pi's own config rather than holding credentials in the editor, which is the only version of this I was willing to write down.</p>
+    <p>What it gives you is a sidebar: an agent panel on the right at 30% width, locked, toggleable, and invisible to normal window switching until you ask for it. A leader prefix <code>SPC l</code> collects the whole vocabulary — start a shell, toggle the sidebar, insert a file into the conversation, send the region I'm looking at, reset the agent, or open the ACP logs when something is going wrong.</p>
+    <p>There is also a direct Pi package, whose most useful command by a distance is <em>send the current flycheck errors to the agent</em>. Not the file, not the region — the errors. That's the interface I actually want: the compiler already knows what's wrong, and now so does the thing that can fix it.</p>
+    <p><code>gptel</code> handles the ordinary chat case against a local model on my own network, which keeps the throwaway questions off anyone's API bill.</p>
+
+    <h2>The graveyard</h2>
+    <p>The best thing about a literate config is that you can keep the tombstones. Several modules are still in the file, fully documented, with their code commented out and a note explaining what they were:</p>
+    <ul>
+      <li><strong>Aider</strong> — deactivated, kept with its config so the shape of it survives.</li>
+      <li><strong>TabNine</strong> — deactivated. Autocomplete that lives somewhere else stopped being worth the integration.</li>
+      <li><strong>Neotree</strong> — inactive. A tree view of a project is a worse buffer list most of the time.</li>
+      <li><strong>Emojis</strong> — disabled, for reasons the file does not attempt to justify, and I respect that.</li>
+    </ul>
+    <p>The rest of the file is the usual long tail of a config that has been carried between machines: a diff at the top of it for the agent, dired keybindings below that, a debugger configured for Rust and Python, ternaries everywhere between ivy and treemacs. A config is not a list of preferences. It's an archaeological record of everything you were once enthusiastic about.</p>
+
+    <!-- TODO(piku): how long has this tree been alive, and how many machines has it survived? -->
+    <!-- TODO(piku): what would you tell someone starting from scratch — Doom vs vanilla, literate vs not? -->
+    <!-- TODO(piku): which single keybinding or function would you refuse to give up? -->
+
+    <h2>The config's own history</h2>
+    <p>Seven commits, January 2024 to November 2026. The shape of them tells you what happened to the editor:</p>
+    <table>
+      <tr><th>When</th><th>What changed</th></tr>
+      <tr><td>Jan 2024</td><td>Initial import — the existing config, carried over wholesale from whatever came before</td></tr>
+      <tr><td>Aug 2025</td><td>codium, dap-mode, undo-tree. The editor became a development environment: a debugger, a code editor, a safety net</td></tr>
+      <tr><td>Dec 2025</td><td>LSP support added, treemacs adopted</td></tr>
+      <tr><td>May 2026</td><td>General refresh</td></tr>
+      <tr><td>Nov 2026</td><td>agent-shell moved to Pi, org-capture and treemacs set up properly</td></tr>
+    </table>
+    <p>The gap is the honest part. Eighteen months of nothing, then a debugger, then language servers, and only at the end — the agents. That isn't laziness, it's the sequence in which the job changed underneath the config. In 2024 the editor was where I read code. Now it's where I dispatch work.</p>
+    <p>It also means the file's history is a second document. The headings tell you what the editor is for today; the commits tell you what it was for when each section was written, and how long it took me to notice that had stopped being true.</p>
+
+    <h2>What it costs</h2>
+    <p>Literate config means two artefacts where most people have one, and a comment syntax that has to be got right or your editor silently fails to start the way you meant. Org means your notes are in a format that almost nothing else reads properly.</p>
+    <p>I've paid both, repeatedly. The return is an editor that has absorbed so much of the surrounding workflow — tasks, notes, journal, git, debugging, and now the agents — that switching away would mean giving up the connective tissue, not the editor.</p>
+
+    <p class="note">The config itself stays private. <a href="../#work">← Back to all work</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pikujs Solutions · Nirmaan J Sarkar</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
+  </div>
+</footer>
+
+<div class="switch" role="group" aria-label="Colour palette">
+  <button data-p="paper" data-name="Paper" aria-label="Paper palette" aria-pressed="true"></button>
+  <button data-p="duotone" data-name="Duotone" aria-label="Duotone palette" aria-pressed="false"></button>
+  <button data-p="night" data-name="Night palette" aria-label="Night palette" aria-pressed="false"></button>
+</div>
+
+<script src="../js/palette.js"></script>
+</body>
+</html>
